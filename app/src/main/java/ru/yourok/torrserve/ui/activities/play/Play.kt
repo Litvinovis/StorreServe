@@ -71,6 +71,14 @@ object Play {
 
             lifecycleScope.launch {
                 when {
+                    torrentFileIndex > 0 -> {
+                        if (TorrentHelper.findFile(torrent, torrentFileIndex) == null) {
+                            error(ErrLoadTorrentFiles)
+                        } else {
+                            lifecycleScope.launch { streamTorrent(torrent, torrentFileIndex) }
+                        }
+                    }
+
                     files.isEmpty() -> {
                         error(ErrLoadTorrentFiles)
                     }
@@ -79,12 +87,6 @@ object Play {
                         torrentFileIndex = 0
                         lifecycleScope.launch {
                             streamTorrent(torrent, files.first().id)
-                        }
-                    }
-
-                    torrentFileIndex > 0 -> {
-                        lifecycleScope.launch {
-                            streamTorrent(torrent, torrentFileIndex)
                         }
                     }
 

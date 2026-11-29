@@ -1,5 +1,7 @@
 package ru.yourok.torrserve.ui.dialogs
 
+import android.content.DialogInterface.BUTTON_NEGATIVE
+import android.content.DialogInterface.BUTTON_POSITIVE
 import android.content.Intent
 import android.text.InputType
 import android.text.format.Formatter
@@ -72,7 +74,7 @@ object OfflineDialogs {
         if (entries.isEmpty()) {
             message(activity, R.string.offline_library, activity.getString(R.string.offline_empty))
         } else {
-            options(activity, activity.getString(R.string.offline_library), entries.map { entry ->
+            options(activity, activity.getString(R.string.offline_library), entries.sortedWith(compareBy({ it.title.lowercase() }, { it.index })).map { entry ->
                 val name = entry.path.substringAfterLast('/')
                 val size = Formatter.formatFileSize(activity, entry.size)
                 val viewed = if (entry.viewed) " · ✓" else ""
@@ -132,6 +134,23 @@ object OfflineDialogs {
         if (!torrent.offline_state.isNullOrEmpty()) {
             add(if (torrent.offline_pinned) R.string.offline_unpin else R.string.offline_pin) {
                 change("offline_pin", !torrent.offline_pinned)
+            }
+        }
+        if (files.isEmpty() && torrent.offline_state != "ready") {
+            add(R.string.offline_wait_files) {
+                val progress = AlertDialog.Builder(activity).setMessage(R.string.offline_diag_metadata)
+                    .setNegativeButton(android.R.string.cancel, null).show()
+                val job = activity.lifecycleScope.launch {
+                    val found = try {
+                        withContext(Dispatchers.IO) { TorrentHelper.waitFiles(hash)?.file_stats?.isNotEmpty() == true }
+                    } finally {
+                        if (progress.isShowing) progress.dismiss()
+                    }
+                    if (!activity.isFinishing && found) torrent(activity, hash)
+                    else if (!activity.isFinishing) message(activity, R.string.offline, activity.getString(R.string.offline_files_unavailable))
+                }
+                progress.setOnCancelListener { job.cancel() }
+                progress.getButton(BUTTON_NEGATIVE).setOnClickListener { progress.cancel() }
             }
         }
         if (files.isNotEmpty()) {
@@ -237,13 +256,13 @@ object OfflineDialogs {
         val dialog = AlertDialog.Builder(activity).setTitle(R.string.offline_select_files)
             .setMultiChoiceItems(files.map { it.path.substringAfterLast('/') }.toTypedArray(), selected) { dialog, item, checked ->
                 selected[item] = checked
-                (dialog as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = selected.any { it }
+                (dialog as AlertDialog).getButton(BUTTON_POSITIVE).isEnabled = selected.any { it }
             }
             .setPositiveButton(R.string.offline_download) { _, _ ->
                 batch(activity, hash, files.filterIndexed { index, _ -> selected[index] }.map { it.id })
             }
             .setNegativeButton(android.R.string.cancel, null).show()
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = false
+        dialog.getButton(BUTTON_POSITIVE).isEnabled = false
     }
 
     private fun batch(activity: FragmentActivity, hash: String, ids: List<Int>) {
@@ -288,7 +307,7 @@ object OfflineDialogs {
             .setView(ScrollView(activity).apply { addView(layout) })
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.offline_save, null).show()
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+        dialog.getButton(BUTTON_POSITIVE).setOnClickListener {
             val newPath = path.text.toString().trim()
             val maxBytes = max.text.toString().toLongOrNull()?.takeIf { it >= 0 }
             val reserveBytes = reserve.text.toString().toLongOrNull()?.takeIf { it >= 0 }

@@ -367,4 +367,6 @@
     <string name="offline_diag_peers">Waiting for peers that have the files</string>
     <string name="offline_diag_idle">Peers are connected, but the server is receiving no data</string>
     <string name="offline_diag_slow">Download speed is below the video bitrate</string>
+    <string name="offline_wait_files">Load file list</string>
+    <string name="offline_files_unavailable">The server did not return file metadata.</string>
 </resources>

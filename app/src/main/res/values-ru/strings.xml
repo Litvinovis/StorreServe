@@ -308,4 +308,6 @@
     <string name="offline_diag_peers">Ожидаем участников раздачи, у которых есть файлы</string>
     <string name="offline_diag_idle">Участники подключены, данные пока не поступают</string>
     <string name="offline_diag_slow">Скорость загрузки ниже битрейта видео</string>
+    <string name="offline_wait_files">Загрузить список файлов</string>
+    <string name="offline_files_unavailable">Сервер пока не получил метаданные файлов.</string>
 </resources>

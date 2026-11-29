@@ -25,13 +25,13 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.shape.ShapeAppearanceModel
-import com.google.firebase.analytics.FirebaseAnalytics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.yourok.torrserve.BuildConfig
 import ru.yourok.torrserve.R
 import ru.yourok.torrserve.app.App
+import ru.yourok.torrserve.app.Consts
 import ru.yourok.torrserve.atv.Utils
 import ru.yourok.torrserve.ext.clearStackFragment
 import ru.yourok.torrserve.server.api.Api
@@ -39,8 +39,6 @@ import ru.yourok.torrserve.server.local.ServerFile
 import ru.yourok.torrserve.server.local.TorrService
 import ru.yourok.torrserve.settings.Settings
 import ru.yourok.torrserve.ui.fragments.add.AddFragment
-import ru.yourok.torrserve.ui.fragments.donate.DonateFragment
-import ru.yourok.torrserve.ui.fragments.donate.DonateMessage
 import ru.yourok.torrserve.ui.fragments.main.servfinder.ServerFinderFragment
 import ru.yourok.torrserve.ui.fragments.main.servsets.ServerSettingsFragment
 import ru.yourok.torrserve.ui.fragments.main.settings.SettingsFragment
@@ -63,7 +61,6 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var viewModel: StatusViewModel
     private val themeUtil = ThemeUtil()
-    private var firebaseAnalytics: FirebaseAnalytics? = null
 
     private val onBackPressedCallback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
@@ -84,7 +81,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        firebaseAnalytics = FirebaseAnalytics.getInstance(this)
 
         themeUtil.onCreate(this)
         setContentView(R.layout.main_activity)
@@ -121,8 +117,8 @@ class MainActivity : AppCompatActivity() {
                     if (App.inForeground)
                         if (TorrService.isLocal()) {
                             if (!ServerFile().exists()) {
-                                ServerUpdateFragment().show(this@MainActivity, R.id.container, true)
-                                App.toast(R.string.need_install_server, true)
+                                ServerFinderFragment().show(this@MainActivity, R.id.container, true)
+                                App.toast(R.string.not_loaded_select_hint, true)
                             } else // local torrserver exists but not started, show restart hint
                                 App.toast(R.string.not_loaded_exit_hint)
                         } else {
@@ -138,7 +134,6 @@ class MainActivity : AppCompatActivity() {
             TorrentsFragment().apply {
                 show(this@MainActivity, R.id.container)
             }
-            DonateMessage.showDonate(this)
             checkUpdate()
         }
     }
@@ -296,6 +291,14 @@ class MainActivity : AppCompatActivity() {
         return super.onKeyDown(keyCode, event)
     }
 
+    private fun openProjectLink(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+        } catch (_: android.content.ActivityNotFoundException) {
+            App.toast(R.string.error_app_not_found)
+        }
+    }
+
     private fun checkUpdate() {
         lifecycleScope.launch(Dispatchers.IO) {
             if (UpdaterApk.check())
@@ -303,8 +306,10 @@ class MainActivity : AppCompatActivity() {
                     App.toast(R.string.found_new_app_update, true)
                 }
         }
-        lifecycleScope.launch(Dispatchers.IO) {
-            UpdaterServer.check()
+        if (TorrService.isLocal() && ServerFile().exists()) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                UpdaterServer.check()
+            }
         }
     }
 
@@ -607,9 +612,15 @@ class MainActivity : AppCompatActivity() {
             closeMenu()
         }
 
-        findViewById<FrameLayout>(R.id.btnDonate)?.setOnClickListener {
-            DonateFragment().show(this, R.id.container, true)
+        findViewById<FrameLayout>(R.id.btnAbout)?.setOnClickListener {
             closeMenu()
+            AlertDialog.Builder(this)
+                .setTitle(R.string.about_title)
+                .setMessage(getString(R.string.about_message, BuildConfig.VERSION_NAME))
+                .setPositiveButton(R.string.about_releases) { _, _ -> openProjectLink(Consts.CLIENT_RELEASES) }
+                .setNeutralButton(R.string.about_source) { _, _ -> openProjectLink(Consts.CLIENT_REPO) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
         }
 
         findViewById<FrameLayout>(R.id.btnUpdate)?.setOnClickListener {

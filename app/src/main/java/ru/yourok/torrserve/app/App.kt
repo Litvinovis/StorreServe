@@ -86,7 +86,7 @@ class App : MultiDexApplication() {
         ThemeUtil.setNightMode()
 
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
-        wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "TorrServe:WakeLock")
+        wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "StorreServe:WakeLock")
     }
 
 }

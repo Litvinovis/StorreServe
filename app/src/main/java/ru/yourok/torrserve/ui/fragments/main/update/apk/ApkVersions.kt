@@ -8,3 +8,14 @@ data class ApkVersion(
     val version: String,
     val versionInt: Int
 )
+
+internal data class GithubRelease(
+    val tag_name: String?,
+    val body: String?,
+    val assets: List<GithubReleaseAsset>?
+)
+
+internal data class GithubReleaseAsset(
+    val name: String?,
+    val browser_download_url: String?
+)

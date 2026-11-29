@@ -3,7 +3,6 @@
     <string name="delete">Удалить</string>
     <string name="remove_all">Удалить все</string>
     <string name="playlist">Плейлист</string>
-    <string name="donate">Пожертвование</string>
     <string name="update">Обновление</string>
     <string name="settings">Настройки</string>
     <string name="exit">Выход</string>
@@ -11,7 +10,7 @@
     <string name="exit_text">Локальный TorrServer будет остановлен после выхода, если не включен сервис специальных возможностей.</string>
     <string name="remove_all_warn">Вы хотите удалить все торренты?</string>
     <string name="share">Отправить</string>
-    <string name="open_torrserve">Запустить TorrServe</string>
+    <string name="open_torrserve">Запустить StorreServe</string>
     <string name="open_with">Открыть с помощью</string>
     <string name="show_menu">Показать главное меню</string>
     <string name="torrents">Торренты</string>
@@ -169,9 +168,6 @@
     <string name="permission_btn">РАЗРЕШИТЬ</string>
     <string name="permission_deny">В доступе отказано</string>
     <string name="link">Открыть</string>
-    <string name="donate_message">TorrServe бесплатен. Пожалуйста, рассмотрите возможность пожертвования для поддержки будущего развития TorrServe.</string>
-    <string name="boosty_msg">Boosty сайт</string>
-    <string name="telegram_msg">Канал в Telegram</string>
     <string name="app_settings">Настройки приложения</string>
     <string name="app_version">Версия приложения</string>
     <string name="host_title">Установить URL-адрес TorrServer</string>
@@ -197,9 +193,6 @@
     <string name="webdav_start_sum_on">Запустить сервер: WebDAV включён</string>
     <string name="webdav_start_sum_off">Запустить сервер: WebDAV выключен</string>
     <string name="choose_player_title">Выбор плеера</string>
-    <string name="show_banner_title">Показывать баннер</string>
-    <string name="show_banner_sum_on">Показывать баннер при загрузке торрента</string>
-    <string name="show_banner_sum_off">Не показывать баннер при загрузке торрента</string>
     <string name="show_cover_title">Показывать обложки</string>
     <string name="show_cover_sum_on">Показывать обложки торрентов</string>
     <string name="show_cover_sum_off">Не показывать обложки торрентов</string>
@@ -225,7 +218,7 @@
     <string name="accessibility_manual_off">Отключите сервис «%1$s» в разделе «Настройки устройства» / «Специальные возможности»</string>
     <string name="accessibility_service_description">Включение этого сервиса может предотвратить завершение локального TorrServer системой</string>
     <string name="switch_accessibility_title">Cервис специальных возможностей</string>
-    <string name="switch_accessibility_summary_on">Нажмите для отключения сервиса TorrServe</string>
+    <string name="switch_accessibility_summary_on">Нажмите для отключения сервиса StorreServe</string>
     <string name="stat_string_added">Торрент добавлен</string>
     <string name="stat_string_info">Получение информации</string>
     <string name="stat_string_preload">Предзагрузка</string>
@@ -265,4 +258,8 @@
     <string name="switch_disable_accessibility_on_server_switch_title">Отключение сервиса специальных возможностей при смене сервера</string>
     <string name="switch_disable_accessibility_on_server_switch_summary_on">Сервис специальных возможностей будет отключён при переключении с локального на удалённый сервер</string>
     <string name="switch_disable_accessibility_on_server_switch_summary_off">Сервис специальных возможностей не будет отключён при переключении с локального на удалённый сервер</string>
+    <string name="about_title">О StorreServe</string>
+    <string name="about_message">StorreServe %1$s\nСопровождение: Litvinovis\nКлиент StorreServer для Android и Android TV. Основан на YouROK/TorrServe.</string>
+    <string name="about_releases">Релизы</string>
+    <string name="about_source">Исходный код</string>
 </resources>

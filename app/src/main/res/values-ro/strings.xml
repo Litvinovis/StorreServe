@@ -3,7 +3,6 @@
     <string name="delete">Șterge</string>
     <string name="remove_all">Șterge tot</string>
     <string name="playlist">Playlist</string>
-    <string name="donate">Donează</string>
     <string name="update">Actualizare</string>
     <string name="settings">Setări</string>
     <string name="exit">Ieșire</string>
@@ -11,7 +10,7 @@
     <string name="exit_text">TorrServer-ul local va fi oprit după ieșire, dacă nu este activat serviciul de accesibilitate.</string>
     <string name="remove_all_warn">Vrei să ștergi toate torrentele?</string>
     <string name="share">Trimite</string>
-    <string name="open_torrserve">Lansează TorrServe</string>
+    <string name="open_torrserve">Lansează StorreServe</string>
     <string name="open_with">Deschide cu</string>
     <string name="show_menu">Afișează meniul principal</string>
     <string name="torrents">Torrente</string>
@@ -166,9 +165,6 @@
     <string name="permission_btn">PERMITE</string>
     <string name="permission_deny">Acces refuzat</string>
     <string name="link">Deschide</string>
-    <string name="donate_message">TorrServe este gratuit. Te rugăm să iei în considerare o donație pentru a sprijini dezvoltarea viitoare a aplicației TorrServe.</string>
-    <string name="boosty_msg">Site Boosty</string>
-    <string name="telegram_msg">Canal Telegram</string>
     <string name="app_settings">Setări aplicație</string>
     <string name="app_version">Versiune aplicație</string>
     <string name="host_title">Setează URL-ul pentru TorrServer</string>
@@ -197,9 +193,6 @@
     <string name="kodi_playlist_title">Suport playlisturi Kodi</string>
     <string name="kodi_playlist_sum_on">Suportul pentru playlisturi Kodi 22+ este activat</string>
     <string name="kodi_playlist_sum_off">Suportul pentru playlisturi Kodi 22+ este dezactivat</string>
-    <string name="show_banner_title">Afișează banner</string>
-    <string name="show_banner_sum_on">Afișează un banner la încărcarea torrentului</string>
-    <string name="show_banner_sum_off">Nu afișa bannerul la încărcarea torrentului</string>
     <string name="show_cover_title">Afișează posterul</string>
     <string name="show_cover_sum_on">Afișează posterul torrentelor</string>
     <string name="show_cover_sum_off">Nu afișa posterul torrentelor</string>
@@ -225,7 +218,7 @@
     <string name="accessibility_manual_off">Dezactivează serviciul «%1$s» în «Setări dispozitiv» / «Accesibilitate»</string>
     <string name="accessibility_service_description">Activarea acestui serviciu poate preveni oprirea TorrServer-ului local de către sistem</string>
     <string name="switch_accessibility_title">Serviciu de accesibilitate</string>
-    <string name="switch_accessibility_summary_on">Apasă pentru a dezactiva serviciul TorrServe</string>
+    <string name="switch_accessibility_summary_on">Apasă pentru a dezactiva serviciul StorreServe</string>
     <string name="switch_disable_accessibility_on_server_switch_title">Dezactivează serviciul de accesibilitate la comutarea serverului</string>
     <string name="switch_disable_accessibility_on_server_switch_summary_on">Serviciul de accesibilitate va fi dezactivat la trecerea de la serverul local la cel de la distanță</string>
     <string name="switch_disable_accessibility_on_server_switch_summary_off">Serviciul de accesibilitate nu va fi dezactivat la trecerea de la serverul local la serverul de la distanță</string>

@@ -36,7 +36,6 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import ru.yourok.torrserve.BuildConfig
 import ru.yourok.torrserve.R
-import ru.yourok.torrserve.ad.ADManager
 import ru.yourok.torrserve.app.App
 import ru.yourok.torrserve.atv.Utils
 import ru.yourok.torrserve.ext.commitFragment
@@ -105,12 +104,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences, rootKey)
         val ps = findPreference<PreferenceScreen>("prefs")
-
-        val bannerPref = findPreference<Preference>("show_banner")
-        lifecycleScope.launch(Dispatchers.IO) {
-            if (ADManager.expired())
-                bannerPref?.let { ps?.removePreference(it) }
-        }
 
         findPreference<Preference>("host")?.apply {
             setOnPreferenceClickListener {

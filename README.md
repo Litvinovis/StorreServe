@@ -1,17 +1,29 @@
-# TorrServe
+# StorreServe
 
-Download torrent files.
+Клиент [StorreServer](https://github.com/Litvinovis/Storreserver) для Android и Android TV. Открывает magnet-ссылки и файлы `.torrent`, показывает раздачи сервера и передаёт выбранное видео во внешний плеер.
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/ru.yourok.torrserve/)
+[Скачать APK](https://github.com/Litvinovis/StorreServe/releases/latest) · [Задачи и ошибки](https://github.com/Litvinovis/StorreServe/issues)
 
-![torrserve](https://user-images.githubusercontent.com/53379023/140739930-4c41670f-f807-4a81-9462-e4beae8474d3.png)
+## Установка и подключение
 
-Application for downloading torrents as `HTTP` files.
-**If your provider blocks torrents, be careful**.
-The cache is stored in `RAM`, so the internal memory is not damaged.
-The application consists of two parts, a server and a client, this is a client for Android.
-Server source: https://github.com/YouROK/TorrServer
+1. Скачайте `StorreServe.apk` из релиза и установите его на телефон или телевизор. Android может попросить разрешить установку из этого источника.
+2. В настройках сервера выберите найденный сервер в локальной сети или введите `http://<адрес-сервера>:8090`. На телевизоре укажите адрес устройства со StorreServer.
+3. Добавьте раздачу и выберите файл и плеер. Готовые офлайн-копии StorreServer отдаются через обычные ссылки воспроизведения. Скачивание и перенос копий управляются в веб-интерфейсе сервера.
 
-After first load, you need to download server from `Updates -> Update server from network` or choose any remote one.
+Приложение устанавливается отдельно от TorrServe. Для обновления используйте следующие APK из релизов StorreServe. Локальный сервер, который можно установить через меню обновлений клиента, публикуется исходным проектом отдельно от StorreServer. Для работы с нашим сервером используйте подключение по сети.
+
+В приложении убраны рекламные баннеры, донаты и Firebase Analytics/Crashlytics. Ёлка с гирляндой появляется в правом нижнем углу основного экрана с 20 декабря по 15 января включительно, по местной дате устройства.
+
+## Сборка
+
+Требуются JDK 21 и Android SDK Platform 37.
+
+```sh
+./gradlew testDebugUnitTest assembleDebug
+```
+
+Тег вида `v.1` запускает GitHub Actions, который собирает подписанный APK, проверяет подпись и публикует APK и SHA-256 в Releases.
+
+## Лицензия и авторы
+
+Форк сопровождает [Litvinovis](https://github.com/Litvinovis). Основа приложения — [YouROK/TorrServe](https://github.com/YouROK/TorrServe). Лицензия указана в [LICENSE](LICENSE).

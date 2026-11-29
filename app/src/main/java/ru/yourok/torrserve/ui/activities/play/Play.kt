@@ -135,7 +135,6 @@ object Play {
             }
         }
 
-        ad?.waitAd()
         val callback = playbackCallback(intent)
         var playerIntent: Intent? = null
         try {

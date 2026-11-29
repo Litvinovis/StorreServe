@@ -17,7 +17,7 @@ import javax.net.ssl.HttpsURLConnection
 
 object Net {
     private const val timeout = 5000 // total request timeout duration, in ms
-    private val userAgent = "TorrServe/${App.context.packageManager.getPackageInfo(App.context.packageName, 0).versionName} (Android ${Build.VERSION.RELEASE}; ${Build.MODEL})"
+    private val userAgent = "StorreServe/${App.context.packageManager.getPackageInfo(App.context.packageName, 0).versionName} (Android ${Build.VERSION.RELEASE}; ${Build.MODEL})"
 
     fun getHostUrl(path: String): String {
         val url = Settings.getHost()

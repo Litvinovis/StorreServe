@@ -1,1 +1,1 @@
-Download torrent files
+StorreServer client for Android and Android TV

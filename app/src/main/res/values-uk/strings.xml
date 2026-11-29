@@ -158,7 +158,6 @@
     <string name="permission_storage_msg">Вимагається доступ до внутрішньої пам\'яті для можливості запису файлу налаштувань</string>
     <string name="permission_btn">ДОЗВОЛИТИ</string>
     <string name="link">Посилання</string>
-    <string name="telegram_msg">Канал у Telegram</string>
     <string name="app_settings">Налаштування додатку</string>
     <string name="app_version">Версія додатка</string>
     <string name="host_title">Встановити URL-адресу TorrServer</string>
@@ -239,7 +238,6 @@
     <string name="not_installed">Не встановленно</string>
     <string name="default_sets_applied">Встановлено налаштування за замовчуванням</string>
     <string name="permission_deny">У доступі відмовлено</string>
-    <string name="boosty_msg">Boosty сайт</string>
     <string name="enable_rutor_search">Увімкнути пошук по RuTor</string>
     <string name="enable_rutor_search_desc">УВАГА: база даних займе в оперативної пам\'яті близько 500 МБ</string>
     <string name="bit_rate">Бітрейт</string>

@@ -165,8 +165,6 @@
     <string name="permission_btn">PERMITE</string>
     <string name="permission_deny">Acces refuzat</string>
     <string name="link">Deschide</string>
-    <string name="boosty_msg">Site Boosty</string>
-    <string name="telegram_msg">Canal Telegram</string>
     <string name="app_settings">Setări aplicație</string>
     <string name="app_version">Versiune aplicație</string>
     <string name="host_title">Setează URL-ul pentru TorrServer</string>

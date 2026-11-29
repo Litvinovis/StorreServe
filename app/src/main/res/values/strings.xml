@@ -195,10 +195,6 @@
     <string name="permission_deny">Permission Denied</string>
 
     <string name="link">Link</string>
-    <string name="boosty_msg">Boosty site</string>
-    <string name="yandex_money_card" translatable="false">5599 0050 6424 4747</string>
-    <string name="tbank" translatable="false">TBank</string>
-    <string name="telegram_msg">Telegram Channel</string>
 
     <!--    Settings    -->
     <string name="app_settings">App Settings</string>

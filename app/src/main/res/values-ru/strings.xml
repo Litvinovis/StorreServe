@@ -168,8 +168,6 @@
     <string name="permission_btn">РАЗРЕШИТЬ</string>
     <string name="permission_deny">В доступе отказано</string>
     <string name="link">Открыть</string>
-    <string name="boosty_msg">Boosty сайт</string>
-    <string name="telegram_msg">Канал в Telegram</string>
     <string name="app_settings">Настройки приложения</string>
     <string name="app_version">Версия приложения</string>
     <string name="host_title">Установить URL-адрес TorrServer</string>

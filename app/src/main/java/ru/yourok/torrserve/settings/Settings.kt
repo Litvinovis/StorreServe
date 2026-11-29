@@ -104,7 +104,7 @@ object Settings {
         }
 
         if (filesDir == null) {
-            filesDir = File(Environment.getExternalStorageDirectory().path, "TorrServe")
+            filesDir = File(Environment.getExternalStorageDirectory().path, "StorreServe")
             if (!filesDir.exists())
                 filesDir.mkdirs()
         }
@@ -116,7 +116,7 @@ object Settings {
         var filesDir: File?
         filesDir = App.context.getExternalFilesDir(null)
         if (filesDir?.canWrite() != true || Build.VERSION.SDK_INT > Build.VERSION_CODES.TIRAMISU)
-            filesDir = File(Environment.getExternalStorageDirectory().path, "TorrServe")
+            filesDir = File(Environment.getExternalStorageDirectory().path, "StorreServe")
         if (!filesDir.exists())
             filesDir.mkdirs()
         if (filesDir.canWrite() != true) {

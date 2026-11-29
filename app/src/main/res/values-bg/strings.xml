@@ -166,8 +166,6 @@
     <string name="permission_btn">GRANT</string>
     <string name="permission_deny">Разрешението е отказано</string>
     <string name="link">Връзка</string>
-    <string name="boosty_msg">Boosty сайт</string>
-    <string name="telegram_msg">Telegram Канал</string>
     <string name="app_settings">Настройки</string>
     <string name="app_version">Версия</string>
     <string name="host_title">Задайте URL адрес на TorrServer</string>

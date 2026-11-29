@@ -62,6 +62,16 @@
 
     </LinearLayout>
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOffline"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:text="@string/offline"
+        android:visibility="gone" />
+
     <ListView
         android:id="@+id/lvTorrentFiles"
         android:layout_width="match_parent"

@@ -17,7 +17,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ru.yourok.torrserve.BuildConfig
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.withContext
 import ru.yourok.torrserve.R
+import ru.yourok.torrserve.ui.dialogs.OfflineDialogs
 import ru.yourok.torrserve.app.App
 import ru.yourok.torrserve.server.api.Api
 import ru.yourok.torrserve.server.models.torrent.Torrent
@@ -26,7 +30,7 @@ import ru.yourok.torrserve.utils.TorrentHelper.getTorrentMagnet
 import kotlin.concurrent.thread
 
 
-class TorrentsActionBar(private val listView: AbsListView) : MultiChoiceModeListener {
+class TorrentsActionBar(private val listView: AbsListView, private val activity: FragmentActivity) : MultiChoiceModeListener {
 
     override fun onItemCheckedStateChanged(actionMode: ActionMode, i: Int, l: Long, b: Boolean) {
         when (val selectedCount = listView.checkedItemCount) {
@@ -38,6 +42,10 @@ class TorrentsActionBar(private val listView: AbsListView) : MultiChoiceModeList
     override fun onCreateActionMode(actionMode: ActionMode, menu: Menu?): Boolean {
         val inflater: MenuInflater = actionMode.menuInflater
         inflater.inflate(R.menu.torrents_action_menu, menu)
+        activity.lifecycleScope.launch {
+            val supported = withContext(Dispatchers.IO) { OfflineDialogs.supported(Api.echo()) }
+            menu?.findItem(R.id.itemOffline)?.isVisible = supported
+        }
         return true
     }
 
@@ -48,6 +56,11 @@ class TorrentsActionBar(private val listView: AbsListView) : MultiChoiceModeList
     override fun onActionItemClicked(actionMode: ActionMode, item: MenuItem): Boolean {
         val selected = selectedItems
         when (item.itemId) {
+            R.id.itemOffline -> {
+                selected.firstOrNull()?.let { OfflineDialogs.torrent(activity, it.hash) }
+                actionMode.finish()
+                return true
+            }
             R.id.itemOpenWith -> {
                 val magnetUris = mutableListOf<Uri>()
                 selected.forEach {

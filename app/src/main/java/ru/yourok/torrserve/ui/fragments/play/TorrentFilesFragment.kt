@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.yourok.torrserve.R
+import ru.yourok.torrserve.ui.dialogs.OfflineDialogs
 import ru.yourok.torrserve.app.App
 import ru.yourok.torrserve.ext.urlEncode
 import ru.yourok.torrserve.server.api.Api
@@ -68,6 +69,12 @@ class TorrentFilesFragment : TSFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val offline = view.findViewById<Button>(R.id.btnOffline)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val supported = withContext(Dispatchers.IO) { OfflineDialogs.supported(Api.echo()) }
+            if (supported) offline.visibility = View.VISIBLE
+        }
+        offline.setOnClickListener { torrent?.let { OfflineDialogs.torrent(requireActivity(), it.hash) } }
         view.apply {
             var last = 0
             viewed?.forEach { last = max(last, it.file_index) }

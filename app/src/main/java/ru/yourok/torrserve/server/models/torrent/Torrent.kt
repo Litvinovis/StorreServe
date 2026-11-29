@@ -35,7 +35,10 @@ data class Torrent(
     var duration_seconds: Double?,
     var bit_rate: String?,
 
-    var file_stats: List<FileStat>?
+    var file_stats: List<FileStat>?,
+    val offline_state: String? = null,
+    val offline_pinned: Boolean = false,
+    val offline_error: String? = null
 )
 
 data class FileStat(

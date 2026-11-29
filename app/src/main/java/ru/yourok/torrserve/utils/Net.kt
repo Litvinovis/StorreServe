@@ -59,7 +59,7 @@ object Net {
         return response.body()
     }
 
-    fun postAuth(url: String, req: String): String {
+    fun postAuth(url: String, req: String, duration: Int? = null, includeError: Boolean = false): String {
         val conn = Jsoup.connect(url)
             .userAgent(userAgent)
             .requestBody(req)
@@ -74,6 +74,7 @@ object Net {
         if (auth.isNotEmpty())
             conn.header("Authorization", auth)
 
+        duration?.let { conn.timeout(it) }
         val response = conn.execute()
 
         return when (response.statusCode()) {
@@ -86,7 +87,10 @@ object Net {
             }
 
             else -> {
-                throw Exception(response.statusMessage())
+                val message = if (includeError) runCatching {
+                    com.google.gson.JsonParser.parseString(response.body()).asJsonObject.get("error").asString
+                }.getOrNull() else null
+                throw Exception(message ?: response.statusMessage())
             }
         }
     }

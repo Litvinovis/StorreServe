@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.yourok.torrserve.BuildConfig
 import ru.yourok.torrserve.R
+import ru.yourok.torrserve.ui.dialogs.OfflineDialogs
 import ru.yourok.torrserve.app.App
 import ru.yourok.torrserve.app.Consts
 import ru.yourok.torrserve.atv.Utils
@@ -185,6 +186,9 @@ class MainActivity : AppCompatActivity() {
         val data = viewModel.get()
         data.observe(this) {
             statusView?.text = it
+            val offlineVisibility = if (OfflineDialogs.supported(it.orEmpty())) View.VISIBLE else View.GONE
+            findViewById<FrameLayout>(R.id.btnOfflineLibrary)?.visibility = offlineVisibility
+            findViewById<FrameLayout>(R.id.btnOfflineSettings)?.visibility = offlineVisibility
             if (it.equals(getString(R.string.server_not_responding))) {
                 statusView?.apply {
                     background = null
@@ -637,6 +641,14 @@ class MainActivity : AppCompatActivity() {
             closeMenu()
         }
 
+        findViewById<FrameLayout>(R.id.btnOfflineLibrary)?.setOnClickListener {
+            closeMenu()
+            OfflineDialogs.library(this)
+        }
+        findViewById<FrameLayout>(R.id.btnOfflineSettings)?.setOnClickListener {
+            closeMenu()
+            OfflineDialogs.settings(this)
+        }
         findViewById<FrameLayout>(R.id.btnSettings)?.setOnClickListener {
             SettingsFragment().show(this@MainActivity, R.id.container)
             closeMenu()

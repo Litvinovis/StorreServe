@@ -54,7 +54,7 @@ class TorrentsFragment : TSFragment() {
                 App.context.startActivity(intent)
             }
             lvTorrents.choiceMode = ListView.CHOICE_MODE_MULTIPLE_MODAL
-            lvTorrents.setMultiChoiceModeListener(TorrentsActionBar(lvTorrents))
+            lvTorrents.setMultiChoiceModeListener(TorrentsActionBar(lvTorrents, requireActivity()))
         }
         return vi
     }

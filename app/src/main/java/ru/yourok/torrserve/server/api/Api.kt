@@ -181,7 +181,7 @@ object Api {
                 verStr = echo()
             }
             // Версия форка независима от номера MatriX, набор API соответствует MatriX.152.
-            if (Regex("Storreserver\\.[0-9]+", RegexOption.IGNORE_CASE).matches(verStr.trim())) {
+            if (OfflineApi.major(verStr) != null) {
                 return 152
             }
             val isMatrix = verStr.contains("MatriX", true)

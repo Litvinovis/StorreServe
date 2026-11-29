@@ -8,6 +8,9 @@ import ru.yourok.torrserve.R
 import ru.yourok.torrserve.app.App
 import ru.yourok.torrserve.app.Consts
 import ru.yourok.torrserve.server.api.Api
+import ru.yourok.torrserve.server.api.OfflineApi
+import ru.yourok.torrserve.ui.fragments.main.update.apk.GithubRelease
+import java.security.MessageDigest
 import ru.yourok.torrserve.server.local.ServerFile
 import ru.yourok.torrserve.server.local.TorrService
 //import ru.yourok.torrserve.utils.Accessibility
@@ -42,54 +45,52 @@ object UpdaterServer {
 
     fun updateFromNet(onProgress: ((prc: Int) -> Unit)?) {
         val url = getLink()
-        if (url.isNotBlank()) {
-            val http = Http(url.toUri())
+        if (url.isBlank()) throw IOException("No server build for this device")
+        val name = url.substringAfterLast('/')
+        val checksums = Net.get(requireNotNull(version).checksum, 30_000)
+        val expected = checksums.lineSequence().map { it.trim().split(Regex("\\s+"), limit = 2) }
+            .firstOrNull { it.size == 2 && it[1].removePrefix("*") == name }?.first()
+        if (expected == null || !expected.matches(Regex("[0-9a-fA-F]{64}"))) {
+            throw IOException("Missing SHA-256 for $name")
+        }
+
+        val update = File.createTempFile("storreserver-", ".update", App.context.filesDir)
+        val http = Http(url.toUri())
+        val digest = MessageDigest.getInstance("SHA-256")
+        try {
             http.connect()
-            if (TorrService.isLocal() && Api.echo().isNotEmpty()) {
-//                if (Accessibility.isEnabledService(App.context))
-//                    Accessibility.enableService(App.context, false)
-                TorrService.stop()
-                ServerFile().stop()
-            }
-            http.getInputStream().also { content ->
-                content ?: throw IOException("error connect server, url: $url")
-
-                val serverFile = ServerFile()
-                val updateFile = File(App.context.filesDir, "torrserver_update")
-                val contentLength = http.getSize()
-
-                FileOutputStream(updateFile).use { fileOut ->
-                    if (onProgress == null)
-                        content.copyTo(fileOut)
-                    else {
-                        val buffer = ByteArray(65535)
-                        val length = contentLength + 1
-                        var offset: Long = 0
-                        while (true) {
-                            val readed = content.read(buffer)
-                            offset += readed
-                            val prc = (offset * 100 / length).toInt()
-                            onProgress(prc)
-                            if (readed <= 0) break
-                            fileOut.write(buffer, 0, readed)
-                        }
-                        fileOut.flush()
-                    }
-                    fileOut.flush()
-                    fileOut.close()
-                    if (!updateFile.renameTo(serverFile)) {
-                        updateFile.delete()
-                        throw IOException("error write torrserver update")
-                    }
-                    if (!serverFile.setExecutable(true)) {
-                        serverFile.delete()
-                        throw IOException("error set exec permission")
+            val length = http.getSize()
+            val input = http.getInputStream() ?: throw IOException("Server download is empty")
+            input.use { content ->
+                update.outputStream().use { output ->
+                    val buffer = ByteArray(65536)
+                    var offset = 0L
+                    while (true) {
+                        val count = content.read(buffer)
+                        if (count < 0) break
+                        output.write(buffer, 0, count)
+                        digest.update(buffer, 0, count)
+                        offset += count
+                        if (length > 0) onProgress?.invoke((offset * 100 / length).toInt().coerceIn(0, 100))
                     }
                 }
             }
-        }
-        if (TorrService.isLocal()) {
-            TorrService.start()
+            val actual = digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
+            if (!actual.equals(expected, ignoreCase = true)) throw IOException("SHA-256 mismatch for $name")
+            if (!update.setExecutable(true)) throw IOException("Unable to set server executable permission")
+            val local = TorrService.isLocal()
+            if (local) {
+                TorrService.stop()
+                serverFile.stop()
+            }
+            try {
+                if (!update.renameTo(serverFile)) throw IOException("Unable to replace server binary")
+            } finally {
+                if (local) TorrService.start()
+            }
+        } finally {
+            http.close()
+            update.delete()
         }
     }
 
@@ -136,9 +137,20 @@ object UpdaterServer {
 
     fun check(): Boolean {
         return try {
-            val body = Net.get(Consts.UPDATE_SERVER_PATH)
-            val gson = Gson()
-            version = gson.fromJson(body, ServVersion::class.java)
+            val body = Net.get(Consts.UPDATE_SERVER_PATH, 15_000)
+            val release = Gson().fromJson(body, GithubRelease::class.java)
+            val tag = requireNotNull(release.tag_name)
+            require(OfflineApi.major(tag) != null)
+            val prefix = "https://github.com/Litvinovis/Storreserver/releases/download/$tag/"
+            val assets = release.assets.orEmpty().mapNotNull { asset ->
+                val name = asset.name ?: return@mapNotNull null
+                val url = asset.browser_download_url ?: return@mapNotNull null
+                if (url == prefix + name) name to url else null
+            }.toMap()
+            val checksum = assets["SHA256SUMS.txt"] ?: throw IOException("Missing server checksums")
+            val links = assets.filterKeys { it.startsWith("Storreserver-") }
+                .mapKeys { (name, _) -> name.removePrefix("Storreserver-") }
+            version = ServVersion(tag, links, checksum)
             true
         } catch (e: Exception) {
             error = e.message ?: App.context.getString(R.string.warn_error_check_ver)

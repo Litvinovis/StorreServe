@@ -257,6 +257,58 @@
                 android:background="?android:attr/listDivider" />
 
             <FrameLayout
+                android:id="@+id/btnOfflineLibrary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/action_selector"
+                android:padding="13dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="left|center_vertical"
+                    app:srcCompat="@drawable/ic_settings" />
+
+                <TextView
+                    style="@style/MainMenuTextAppearance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:paddingLeft="40dp"
+                    android:paddingStart="40dp"
+                    android:text="@string/offline_library" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/btnOfflineSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/action_selector"
+                android:padding="13dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="left|center_vertical"
+                    app:srcCompat="@drawable/ic_settings" />
+
+                <TextView
+                    style="@style/MainMenuTextAppearance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:paddingLeft="40dp"
+                    android:paddingStart="40dp"
+                    android:text="@string/offline_settings" />
+            </FrameLayout>
+
+            <FrameLayout
                 android:id="@+id/btnSettings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

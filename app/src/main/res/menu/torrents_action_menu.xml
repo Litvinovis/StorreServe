@@ -38,4 +38,5 @@
         android:title="@string/open_with"
         app:showAsAction="ifRoom" />
 
+    <item android:id="@+id/itemOffline" android:title="@string/offline" android:visible="false" />
 </menu>

@@ -11,8 +11,10 @@ import kotlinx.coroutines.withContext
 import ru.yourok.torrserve.R
 import ru.yourok.torrserve.app.App
 import ru.yourok.torrserve.server.api.Api
+import ru.yourok.torrserve.server.api.OfflineApi
 import ru.yourok.torrserve.server.api.Viewed
 import ru.yourok.torrserve.server.models.torrent.Torrent
+import ru.yourok.torrserve.server.models.torrent.FileStat
 import ru.yourok.torrserve.settings.Settings
 import ru.yourok.torrserve.ui.activities.play.players.Players
 import ru.yourok.torrserve.ui.dialogs.PlayersDialog
@@ -36,10 +38,18 @@ object Play {
                         error(ErrLoadTorrent)
                         return@launch
                     }
+                val existing = if (isOfflineReady(torr, torrentFileIndex)) {
+                    if (!torr.file_stats.isNullOrEmpty()) torr
+                    else runCatching {
+                        val saved = OfflineApi.library().filter { it.hash.equals(torr.hash, ignoreCase = true) }
+                        torr.copy(file_stats = saved.map { FileStat(it.index, it.path, it.size) })
+                            .takeIf { !it.file_stats.isNullOrEmpty() }
+                    }.getOrNull()
+                } else null
                 infoFragment.startInfo(torr.hash)
                 if (torrentHash.isEmpty() && torr.hash.isNotBlank()) // store hash for Api.dropTorrent on close
                     torrentHash = torr.hash
-                torrent = TorrentHelper.waitFiles(torr.hash) ?: let {
+                torrent = existing ?: TorrentHelper.waitFiles(torr.hash) ?: let {
                     error(ErrLoadTorrentInfo)
                     return@launch
                 }
@@ -61,6 +71,14 @@ object Play {
 
             lifecycleScope.launch {
                 when {
+                    torrentFileIndex > 0 -> {
+                        if (TorrentHelper.findFile(torrent, torrentFileIndex) == null) {
+                            error(ErrLoadTorrentFiles)
+                        } else {
+                            lifecycleScope.launch { streamTorrent(torrent, torrentFileIndex) }
+                        }
+                    }
+
                     files.isEmpty() -> {
                         error(ErrLoadTorrentFiles)
                     }
@@ -69,12 +87,6 @@ object Play {
                         torrentFileIndex = 0
                         lifecycleScope.launch {
                             streamTorrent(torrent, files.first().id)
-                        }
-                    }
-
-                    torrentFileIndex > 0 -> {
-                        lifecycleScope.launch {
-                            streamTorrent(torrent, torrentFileIndex)
                         }
                     }
 
@@ -108,23 +120,26 @@ object Play {
         }
     }
 
+    private fun isOfflineReady(torrent: Torrent, index: Int): Boolean {
+        if (torrent.offline_state == "ready") return true
+        return index > 0 && runCatching {
+            (OfflineApi.major(Api.echo()) ?: 0) >= 5 &&
+                OfflineApi.files(torrent.hash)[index]?.state == "ready"
+        }.getOrDefault(false)
+    }
+
     private suspend fun PlayActivity.streamTorrent(torrent: Torrent, index: Int) {
         var torr = torrent
         var viewed = emptyList<Viewed>()
 
-        TorrentHelper.preloadTorrent(torr, index)
-        delay(200)
-
         withContext(Dispatchers.IO) {
-            try {
-                torr = Api.getTorrent(torr.hash)
-            } catch (_: Exception) {
-            }
-            while (torr.stat == TorrentHelper.T_STATE_PRELOAD) {
-                delay(1000)
-                try {
-                    torr = Api.getTorrent(torr.hash)
-                } catch (_: Exception) {
+            if (!isOfflineReady(torr, index)) {
+                TorrentHelper.preloadTorrent(torr, index)
+                delay(200)
+                torr = runCatching { Api.getTorrent(torr.hash) }.getOrDefault(torr)
+                while (torr.stat == TorrentHelper.T_STATE_PRELOAD) {
+                    delay(1000)
+                    torr = runCatching { Api.getTorrent(torr.hash) }.getOrDefault(torr)
                 }
             }
             // read before the player starts streaming: TorrServer resets the timecode on stream

@@ -3,7 +3,6 @@
     <string name="delete">Видалити</string>
     <string name="remove_all">Видалите все</string>
     <string name="playlist">Плейліст</string>
-    <string name="donate">Пожертва</string>
     <string name="update">Оновлення</string>
     <string name="settings">Налаштування</string>
     <string name="exit">Вихід</string>
@@ -11,7 +10,7 @@
     <string name="exit_text">Локальний TorrServer буде зупинено під час виходу, якщо службу доступності не ввімкнено.</string>
     <string name="remove_all_warn">Ви хочете видалити всі торренти?</string>
     <string name="share">Поділитись</string>
-    <string name="open_torrserve">Відкрити TorrServe</string>
+    <string name="open_torrserve">Відкрити StorreServe</string>
     <string name="open_with">Відкрити за допомогою</string>
     <string name="show_menu">Показати головне меню</string>
     <string name="torrents">Торренти</string>
@@ -159,7 +158,6 @@
     <string name="permission_storage_msg">Вимагається доступ до внутрішньої пам\'яті для можливості запису файлу налаштувань</string>
     <string name="permission_btn">ДОЗВОЛИТИ</string>
     <string name="link">Посилання</string>
-    <string name="donate_message">TorrServe безкоштовний. Будь ласка, подумайте про пожертвування для підтримки майбутнього розвитку TorrServe.</string>
     <string name="telegram_msg">Канал у Telegram</string>
     <string name="app_settings">Налаштування додатку</string>
     <string name="app_version">Версія додатка</string>
@@ -189,9 +187,6 @@
     <string name="kodi_playlist_title">Підтримка плейлистів Kodi</string>
     <string name="kodi_playlist_sum_on">Підтримку плейлистів Kodi 22+ увімкнено</string>
     <string name="kodi_playlist_sum_off">Підтримку плейлистів Kodi 22+ вимкнено</string>
-    <string name="show_banner_title">Показувати банер</string>
-    <string name="show_banner_sum_on">Показувати банер при завантаженні торрента</string>
-    <string name="show_banner_sum_off">Не показувати банер при завантаженні торрента</string>
     <string name="show_cover_title">Відображати постери</string>
     <string name="show_cover_sum_on">Відображати постери торрентів</string>
     <string name="show_cover_sum_off">Не відображати постери торрентів</string>
@@ -217,7 +212,7 @@
     <string name="accessibility_manual_off">Вимкнути службу «%1$s» в розділі «Параметри пристрою» / «Спеціальні можливості»</string>
     <string name="accessibility_service_description">Включення цього сервісу може запобігти завершення локального TorrServer системою</string>
     <string name="switch_accessibility_title">Сервіс спеціальних можливостей</string>
-    <string name="switch_accessibility_summary_on">Натисніть для відключення сервісу TorrServe</string>
+    <string name="switch_accessibility_summary_on">Натисніть для відключення сервісу StorreServe</string>
     <string name="stat_string_added">Торрент додано</string>
     <string name="stat_string_info">Отримання інформації</string>
     <string name="stat_string_preload">Попереднє завантаження</string>

@@ -9,21 +9,6 @@
     android:orientation="vertical"
     tools:context=".ui.activities.play.PlayActivity">
 
-    <ImageView
-        android:id="@+id/ivAd"
-        android:layout_width="fill_parent"
-        android:layout_height="100dp"
-        android:layout_gravity="top|center"
-        android:adjustViewBounds="true"
-        android:maxHeight="50dp"
-        android:paddingStart="5dp"
-        android:paddingLeft="5dp"
-        android:paddingTop="5dp"
-        android:paddingEnd="5dp"
-        android:paddingRight="5dp"
-        android:scaleType="fitCenter"
-        android:visibility="gone" />
-
     <TextView
         android:id="@+id/info_title"
         android:layout_width="match_parent"

@@ -1,12 +1,11 @@
 <resources>
-    <string name="app_name" translatable="false">TorrServe MatriX</string>
+    <string name="app_name" translatable="false">StorreServe</string>
 
     <string name="add">Add</string>
     <string name="rutor" translatable="false">RuTor</string>
     <string name="delete">Delete</string>
     <string name="remove_all">Delete All</string>
     <string name="playlist">Playlist</string>
-    <string name="donate">Donate</string>
     <string name="update">Update</string>
     <string name="settings">Settings</string>
     <string name="exit">Exit</string>
@@ -17,7 +16,7 @@
     <string name="remove_all_warn">Do you want to delete all torrents?</string>
     <string name="share">Share</string>
 
-    <string name="open_torrserve">Open TorrServe</string>
+    <string name="open_torrserve">Open StorreServe</string>
     <string name="open_with">Open With</string>
     <string name="show_menu">Show Main Menu</string>
     <string name="torrents">Torrents</string>
@@ -196,7 +195,6 @@
     <string name="permission_deny">Permission Denied</string>
 
     <string name="link">Link</string>
-    <string name="donate_message">TorrServe is free. Please consider donating to support the future development of TorrServe.</string>
     <string name="boosty_msg">Boosty site</string>
     <string name="yandex_money_card" translatable="false">5599 0050 6424 4747</string>
     <string name="tbank" translatable="false">TBank</string>
@@ -242,9 +240,6 @@
     <string name="kodi_playlist_sum_on">Kodi 22+ playlist support is enabled</string>
     <string name="kodi_playlist_sum_off">Kodi 22+ playlist support is disabled</string>
 
-    <string name="show_banner_title">Show Banner</string>
-    <string name="show_banner_sum_on">Show banner on load torrent</string>
-    <string name="show_banner_sum_off">Don\'t show banner on load torrent</string>
 
     <string name="show_cover_title">Show Poster</string>
     <string name="show_cover_sum_on">Show torrent poster</string>
@@ -278,7 +273,7 @@
     <string name="accessibility_manual_off">Disable service %1$s in Device Preferences / Accessibility section</string>
     <string name="accessibility_service_description">Enabling this service can prevent local TorrServer shutdown by OS</string>
     <string name="switch_accessibility_title">Accessibility Service</string>
-    <string name="switch_accessibility_summary_on">Press to disable TorrServe service</string>
+    <string name="switch_accessibility_summary_on">Press to disable StorreServe service</string>
 
     <string name="switch_disable_accessibility_on_server_switch_title">Disable Accessibility Service on server switch</string>
     <string name="switch_disable_accessibility_on_server_switch_summary_on">Accessibility Service will be disabled when switching from local to remote server</string>
@@ -326,4 +321,8 @@
     <string name="torrserver_log_cleared">TorrServer journal cleared</string>
     <string name="torrserver_log_trimmed">Log content trimmed (showing last %s)</string>
 
+    <string name="about_title">About StorreServe</string>
+    <string name="about_message">StorreServe %1$s\nMaintainer: Litvinovis\nAndroid and Android TV client for StorreServer. Based on YouROK/TorrServe.</string>
+    <string name="about_releases">Releases</string>
+    <string name="about_source">Source code</string>
 </resources>

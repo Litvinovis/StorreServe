@@ -15,7 +15,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import ru.yourok.torrserve.BuildConfig
 import ru.yourok.torrserve.R
-import ru.yourok.torrserve.ad.ADManager
 import ru.yourok.torrserve.app.App
 import ru.yourok.torrserve.atv.Utils
 import ru.yourok.torrserve.server.api.Api
@@ -35,17 +34,6 @@ class TorrService : Service() {
     private val serviceScope = CoroutineScope(EmptyCoroutineContext)
 
     override fun onBind(p0: Intent?): IBinder? = null
-    override fun onCreate() {
-        super.onCreate()
-        scope.launch {
-            try {
-                ADManager.get()
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-    }
-
     override fun onDestroy() {
         super.onDestroy()
         job.cancel()

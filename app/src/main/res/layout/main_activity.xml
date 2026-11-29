@@ -233,6 +233,13 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <ru.yourok.torrserve.ui.views.HolidayTreeView
+            android:layout_width="68dp"
+            android:layout_height="86dp"
+            android:layout_gravity="bottom|right"
+            android:layout_margin="16dp"
+            android:visibility="gone" />
+
     </FrameLayout>
 
     <!--menu-->

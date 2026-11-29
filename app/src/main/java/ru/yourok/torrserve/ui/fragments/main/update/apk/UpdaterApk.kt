@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Environment
 import android.text.Spanned
+import android.text.TextUtils
 import androidx.core.content.FileProvider
 import androidx.core.text.HtmlCompat
 import com.google.gson.Gson
@@ -24,17 +25,19 @@ object UpdaterApk {
     fun check(): Boolean {
         try {
             val body = Net.get(Consts.UPDATE_APK_PATH)
-            val gson = Gson()
-            versions = gson.fromJson(body, ApkVersions::class.java)
-            versions?.let {
-                it.forEach { ver ->
-                    if (ver.versionInt > BuildConfig.VERSION_CODE) {
-                        newVersion = ver
-                        return true
-                    }
-                }
-            }
-            return false
+            val release = Gson().fromJson(body, GithubRelease::class.java) ?: return false
+            val number = Regex("v\\.([0-9]+)").matchEntire(release.tag_name.orEmpty())
+                ?.groupValues?.get(1)?.toIntOrNull() ?: return false
+            val asset = release.assets.orEmpty().firstOrNull {
+                it.name == "StorreServe.apk" &&
+                    it.browser_download_url.orEmpty().startsWith("${Consts.CLIENT_RELEASES}/download/")
+            } ?: return false
+            val candidate = ApkVersion(
+                release.body.orEmpty(), asset.browser_download_url.orEmpty(), release.tag_name.orEmpty(), number
+            )
+            versions = ApkVersions().apply { add(candidate) }
+            newVersion = candidate.takeIf { number > BuildConfig.VERSION_CODE }
+            return newVersion != null
         } catch (e: Exception) {
             e.printStackTrace()
             return false
@@ -53,10 +56,10 @@ object UpdaterApk {
         versions?.forEach { ver ->
             if (ver.versionInt > BuildConfig.VERSION_CODE) {
                 ret += "<font color='white'><b>${ver.version}</b></font><br/><br/>"
-                ret += "<i>${ver.desc.replace("\n", "<br/>")}</i><br/><br/><br/>"
+                ret += "<i>${TextUtils.htmlEncode(ver.desc).replace("\n", "<br/>")}</i><br/><br/><br/>"
             } else {
                 ret += "${ver.version}<br/><br/>"
-                ret += "<i>${ver.desc.replace("\n", "<br>")}</i><br/><br/><br/>"
+                ret += "<i>${TextUtils.htmlEncode(ver.desc).replace("\n", "<br>")}</i><br/><br/><br/>"
             }
         }
         return HtmlCompat.fromHtml(ret.trim(), HtmlCompat.FROM_HTML_MODE_LEGACY)
@@ -109,13 +112,9 @@ object UpdaterApk {
             return
 
         newVersion?.let {
-            val destination = File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                "TorrServe.apk"
-            ).apply {
-                mkdirs()
-                deleteOnExit()
-            }
+            val directory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            directory.mkdirs()
+            val destination = File(directory, "StorreServe.apk")
             downloadApk(destination, onProgress)
             if (destination.exists()) {
                 if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.N) {

@@ -197,7 +197,7 @@
                 android:background="?android:attr/listDivider" />
 
             <FrameLayout
-                android:id="@+id/btnDonate"
+                android:id="@+id/btnAbout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clickable="true"
@@ -209,7 +209,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_gravity="left|center_vertical"
-                    app:srcCompat="@drawable/ic_thumb_up" />
+                    app:srcCompat="@drawable/outline_info_24" />
 
                 <TextView
                     style="@style/MainMenuTextAppearance"
@@ -218,7 +218,7 @@
                     android:layout_gravity="left|center_vertical"
                     android:paddingLeft="40dp"
                     android:paddingStart="40dp"
-                    android:text="@string/donate" />
+                    android:text="@string/about_title" />
             </FrameLayout>
 
             <View

@@ -1,1 +1,1 @@
-Скачивание файлов торрента
+Клиент StorreServer для Android и Android TV

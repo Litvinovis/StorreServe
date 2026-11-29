@@ -180,6 +180,10 @@ object Api {
             withContext(Dispatchers.IO) {
                 verStr = echo()
             }
+            // Версия форка независима от номера MatriX, набор API соответствует MatriX.152.
+            if (Regex("Storreserver\\.[0-9]+", RegexOption.IGNORE_CASE).matches(verStr.trim())) {
+                return 152
+            }
             val isMatrix = verStr.contains("MatriX", true)
             val numbers = Regex("[0-9]+").findAll(verStr)
                 .map(MatchResult::value)

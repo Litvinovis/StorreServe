@@ -55,8 +55,6 @@ object Settings {
         set(discoveredServerNamesKey, names)
     }
 
-    fun getLastViewDonate() = get("last_view_donate", 0L)
-    fun setLastViewDonate(v: Long) = set("last_view_donate", v)
 
 
     fun getPlayer(): String = get(App.context.getString(R.string.player_pref_key), "")
@@ -71,8 +69,6 @@ object Settings {
     fun isRootStart(): Boolean = get("root_start", false)
     fun isWebDAVStart(): Boolean = get("webdav_start", false)
 
-    fun showBanner(): Boolean = get("show_banner", true)
-    fun setShowBanner(v: Boolean) = set("show_banner", v)
 
     fun showCover(): Boolean = get("show_cover", true)
     fun kodiPlaylist(): Boolean = get("kodi_playlist", true)
